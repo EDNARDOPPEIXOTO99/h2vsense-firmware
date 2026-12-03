@@ -1,0 +1,95 @@
+menu "H2VSENSE"
+
+    config H2V_OLED_ENABLE
+        bool "Habilitar OLED SSD1306 128x64 (I2C)"
+        default y
+        help
+            Mostra T, UR, pressao, H2 (estimado) e estado do alarme. Se o OLED nao responder, o firmware segue sem tela.
+
+    config H2V_OLED_ADDR
+        hex "Endereco I2C do OLED"
+        default 0x3C
+        depends on H2V_OLED_ENABLE
+
+    config H2V_ENABLE_WIFI_MQTT
+        bool "Habilitar Wi-Fi e MQTT"
+        default n
+        help
+            Desligado por padrão para o primeiro build rodar sem credenciais.
+
+    config H2V_WIFI_SSID
+        string "SSID do Wi-Fi"
+        default ""
+        depends on H2V_ENABLE_WIFI_MQTT
+
+    config H2V_WIFI_PASSWORD
+        string "Senha do Wi-Fi"
+        default ""
+        depends on H2V_ENABLE_WIFI_MQTT
+
+    config H2V_MQTT_URI
+        string "URI do broker MQTT"
+        default "mqtt://192.168.0.100:1883"
+        depends on H2V_ENABLE_WIFI_MQTT
+
+    config H2V_MQTT_CLIENT_ID
+        string "Client ID MQTT"
+        default "h2vsense-s3-01"
+        depends on H2V_ENABLE_WIFI_MQTT
+
+    config H2V_MQTT_USER
+        string "Usuário MQTT (opcional)"
+        default ""
+        depends on H2V_ENABLE_WIFI_MQTT
+
+    config H2V_MQTT_PASSWORD
+        string "Senha MQTT (opcional)"
+        default ""
+        depends on H2V_ENABLE_WIFI_MQTT
+
+    config H2V_HMAC_KEY
+        string "Chave HMAC-SHA256 (vazia = sem assinatura)"
+        default ""
+        depends on H2V_ENABLE_WIFI_MQTT
+
+    config H2V_SENSOR_AHT20
+        bool "O sensor de umidade é AHT20 (desmarcar para AHT10)"
+        default n
+
+    config H2V_RELAY_ON_ALARM
+        bool "Acionar o relé quando houver alarme (somente bancada)"
+        default n
+
+    config H2V_LIM_ALERTA_PPM
+        int "Limite de alerta (ppm estimado)"
+        default 500
+
+    config H2V_LIM_PERIGO_PPM
+        int "Limite de perigo (ppm estimado)"
+        default 1000
+
+    config H2V_LIM_CRITICO_PPM
+        int "Limite crítico (ppm estimado)"
+        default 2000
+
+    config H2V_MQ8_VC_MV
+        int "Tensão de alimentação do circuito do MQ-8 (mV)"
+        default 5000
+
+    config H2V_MQ8_RL_OHM
+        int "Resistor de carga RL do módulo MQ-8 (ohm)"
+        default 5000
+
+    config H2V_ADC_DIV_TOP_OHM
+        int "Divisor de tensão: resistor superior (ohm)"
+        default 10000
+
+    config H2V_ADC_DIV_BOTTOM_OHM
+        int "Divisor de tensão: resistor inferior (ohm)"
+        default 20000
+
+    config H2V_MQ8_R0_OHM
+        int "R0 do MQ-8 em ar limpo (ohm). 0 = calibrar no boot"
+        default 0
+
+endmenu

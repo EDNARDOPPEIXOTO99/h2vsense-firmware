@@ -1,0 +1,4 @@
+# Padrões do H2VSENSE (ESP32-S3-DevKitC-1 N16R8). Segredos NÃO vão aqui: use menuconfig ou sdkconfig.defaults.local.
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
