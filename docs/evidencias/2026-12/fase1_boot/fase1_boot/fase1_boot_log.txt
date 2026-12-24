@@ -1,0 +1,133 @@
+# Fase 1 (#35) - boot do ESP32-S3 com 00_teste_pinos - 24/12/2026
+# ESP-IDF v5.3.1, porta COM3 (CH343), placa ESP32-S3 N16R8 na placa de expansao
+
+C:\h2vsense-firmware\firmware\00_teste_pinos>idf.py -p COM3 flash monitor
+Executing action: flash
+Running ninja in directory C:\h2vsense-firmware\firmware\00_teste_pinos\build
+Executing "ninja flash"...
+[1/5] cmd.exe /C "cd /D C:\h2vsense-firmware\f...firmware/00_teste_pinos/build/teste_pinos.bin"
+teste_pinos.bin binary size 0x37900 bytes. Smallest app partition is 0x100000 bytes. 0xc8700 bytes (78%) free.
+[1/1] cmd.exe /C "cd /D C:\h2vsense-firmware\f...0_teste_pinos/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5260 bytes. 0x2da0 bytes (36%) free.
+[2/3] cmd.exe /C "cd /D C:\Espressif\framework...bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.8.1
+Serial port COM3
+Connecting....
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: 30:30:f9:06:fd:3c
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x00047fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 21088 bytes to 13056...
+Writing at 0x00000000... (100 %)
+Wrote 21088 bytes (13056 compressed) at 0x00000000 in 0.5 seconds (effective 370.8 kbit/s)...
+Hash of data verified.
+Compressed 227584 bytes to 118435...
+Writing at 0x00010000... (12 %)
+Writing at 0x0001d0ed... (25 %)
+Writing at 0x00023829... (37 %)
+Writing at 0x0002a610... (50 %)
+Writing at 0x0003076a... (62 %)
+Writing at 0x00039a18... (75 %)
+Writing at 0x0003f8d9... (87 %)
+Writing at 0x00045ddf... (100 %)
+Wrote 227584 bytes (118435 compressed) at 0x00010000 in 2.8 seconds (effective 658.6 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 717.1 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+ressif/frameworks/esp-idf-v5.3.1/components/esptool_py/run_serial_tool.cmake"
+Executing action: monitor
+Running idf_monitor in directory C:\h2vsense-firmware\firmware\00_teste_pinos
+Executing "C:\Espressif\python_env\idf5.3_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.3.1\tools/idf_monitor.py -p COM3 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\h2vsense-firmware\firmware\00_teste_pinos\build\teste_pinos.elf --force-color -m 'C:\Espressif\python_env\idf5.3_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.3.1\tools\idf.py' '-p' 'COM3'"...
+--- Warning: GDB cannot open serial ports accessed as COMx
+--- Using \\.\COM3 instead...
+--- esp-idf-monitor 1.5.0 on \\.\COM3 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x178c
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xcb8
+load:0x403cb700,len:0x2db0
+entry 0x403c8914
+I (27) boot: ESP-IDF v5.3.1-dirty 2nd stage bootloader
+I (27) boot: compile time Dec 24 2026 12:55:46
+I (27) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (34) boot.esp32s3: Boot SPI Speed : 80MHz
+I (39) boot.esp32s3: SPI Mode       : DIO
+I (44) boot.esp32s3: SPI Flash Size : 2MB
+I (48) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (57) boot: ## Label            Usage          Type ST Offset   Length
+I (65) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (72) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (80) boot:  2 factory          factory app      00 00 00010000 00100000
+I (87) boot: End of partition table
+I (91) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0b7f8h ( 47096) map
+I (108) esp_image: segment 1: paddr=0001b820 vaddr=3fc92800 size=02a64h ( 10852) load
+I (111) esp_image: segment 2: paddr=0001e28c vaddr=40374000 size=01d8ch (  7564) load
+I (118) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=1ae48h (110152) map
+I (145) esp_image: segment 4: paddr=0003ae70 vaddr=40375d8c size=0ca60h ( 51808) load
+I (162) boot: Loaded app from partition at offset 0x10000
+I (163) boot: Disabling RNG early entropy source...
+I (174) cpu_start: Multicore app
+I (184) cpu_start: Pro cpu start user code
+I (184) cpu_start: cpu freq: 160000000 Hz
+I (184) app_init: Application information:
+I (187) app_init: Project name:     teste_pinos
+I (192) app_init: App version:      v0.1-nov-2026-3-g5ee796e
+I (198) app_init: Compile time:     Dec 24 2026 12:55:17
+I (204) app_init: ELF file SHA256:  d1121db50...
+I (210) app_init: ESP-IDF:          v5.3.1-dirty
+I (215) efuse_init: Min chip rev:     v0.0
+I (220) efuse_init: Max chip rev:     v0.99
+I (225) efuse_init: Chip rev:         v0.2
+I (230) heap_init: Initializing. RAM available for dynamic allocation:
+I (237) heap_init: At 3FC95B38 len 00053BD8 (334 KiB): RAM
+I (243) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (249) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (255) heap_init: At 600FE100 len 00001EE8 (7 KiB): RTCRAM
+I (262) spi_flash: detected chip: boya
+I (266) spi_flash: flash io: dio
+W (270) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (283) sleep: Configure to isolate all GPIO pins in sleep state
+I (290) sleep: Enable automatic switching of GPIO sleep configuration
+I (297) main_task: Started on CPU0
+I (317) main_task: Calling app_main()
+I (317) gpio: GPIO[4]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (317) gpio: GPIO[5]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (327) gpio: GPIO[6]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (337) gpio: GPIO[7]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (347) gpio: GPIO[15]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (357) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0
+I (367) gpio: GPIO[8]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0
+I (377) gpio: GPIO[9]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0
+I (397) teste_pinos: I2C: 0 dispositivo(s). Esperado: OLED 0x3C, BMP280 0x76/0x77, ADS1115 0x48, AHT 0x38
+I (2207) teste_pinos: botão: solto
+I (4507) teste_pinos: botão: solto
+I (6807) teste_pinos: botão: solto
+I (9107) teste_pinos: botão: solto
+I (11407) teste_pinos: botão: solto
+I (13707) teste_pinos: botão: solto
+I (16007) teste_pinos: botão: solto
+I (18307) teste_pinos: botão: solto
+I (20607) teste_pinos: botão: solto
+I (22907) teste_pinos: botão: solto
