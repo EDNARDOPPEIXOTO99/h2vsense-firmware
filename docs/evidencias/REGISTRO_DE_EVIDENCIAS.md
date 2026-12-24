@@ -19,14 +19,31 @@ Preencha conforme fizer. Arquivos em `docs/evidencias/AAAA-MM/`.
 | 30/11/2026 | Mapa do Plano feito no StartupCE Conecta II | `docs/evidencias/2026-11/MAPA_DO_PLANO_DA_H2VSENSE.pdf` | [x] |
 | 03/12/2026 | Anexo II (quadros 1 a 3) e Plano do Bolsista v4 atualizados | | [ ] |
 
-## M2: Dezembro/2026 (relatório até 05/01/2027)
+## M2: Dezembro/2026 (evidências até 30/12/2026; relatório até 05/01/2027)
 
 | Data | Atividade do plano | Evidência | Feito |
 |---|---|---|---|
-| | PCB industrial: esquemático, layout e BOM (Gerber) | | [ ] |
-| | Calibração do MQ-8 em câmara controlada (IFCE) | | [ ] |
-| | Modelo TinyML retreinado e inferência < 200 ms | | [ ] |
-| | MQTT sobre TLS funcionando | | [ ] |
-| | OTA testado | | [ ] |
-| | Entregável do Workshop 2 (14/12) | | [ ] |
-| 14/12/2026 | Mentoria temática de tecnologia (10h) (prints) | | [ ] |
+| 12/12/2026 | Compra dos componentes da bancada (NF-e 33176, 21 itens, R$ 724,94) | Nota fiscal enviada só na plataforma (não fica no repositório: tem endereço e telefone) | [x] |
+| 12/12/2026 | Mapa de pinos e guia de montagem e conexões | `hardware/MAPA_DE_PINOS.md`, `hardware/MONTAGEM_E_CONEXOES_BANCADA.pdf` | [x] |
+| 15/12/2026 | Retirada dos componentes na loja | | [x] |
+| 20/12/2026 | Esquemático de bancada e passo a passo por fases | `hardware/ESQUEMATICO_BANCADA.pdf`, `hardware/MONTAGEM_POR_FASES.md` | [x] |
+| 22/12/2026 | Conferência dos componentes: 21 itens da NF conferidos (fotos) | `docs/evidencias/2026-12/fase0_conferencia/` | [x] |
+| | Varredura I2C com 0x3C, 0x76, 0x38 e 0x48 (print) | `docs/evidencias/2026-12/` | [ ] |
+| | Teste de pinos: LED RGB, buzzer, relé e botões (vídeo) | `docs/evidencias/2026-12/` | [ ] |
+| | Firmware completo no OLED e log de 30 min em ar limpo | `docs/evidencias/2026-12/` | [ ] |
+| 12/12/2026 | Mentoria temática de tecnologia com Letícia Lanfredi | `docs/startupce/mentorias_dez-2026.md` | [x] |
+| 14/12/2026 | Workshop 2 (presença às 19h01) e entregáveis | `docs/startupce/workshop-2_inside-sales_playbook.md` | [x] |
+| 16/12/2026 | Acompanhamento do plano com Ana Caline Escarião | `docs/startupce/mentorias_dez-2026.md` | [x] |
+| 20/12/2026 | Anexo II (quadros 1 a 3) e Plano do Bolsista v6 com cronograma revisado | Enviados na plataforma | [x] |
+
+## M3: Janeiro/2027 (relatório até 05/02/2027)
+
+| Data | Atividade do plano | Evidência | Feito |
+|---|---|---|---|
+| | Esquemático, layout e BOM da PCB industrial; Gerber; pedido PCBA | `hardware/` | [ ] |
+| | MQTT sobre TLS na AWS IoT Core e OTA | logs | [ ] |
+| | Dados de bancada para o TinyML; comparação com alarme por limite | `docs/evidencias/2027-01/` | [ ] |
+| | Unidade de demonstração ES3C28P recebendo dados por MQTT | foto/vídeo | [ ] |
+| | Agendamento da câmara e do gás padrão no IFCE | e-mail | [ ] |
+| 16/01/2027 | Mentoria de modelagem de negócio e monetização (11h) | print | [ ] |
+| 18/01/2027 | Workshop 3: diagnóstico jurídico e LGPD | entregável | [ ] |
