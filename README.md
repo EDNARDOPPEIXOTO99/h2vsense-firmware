@@ -13,11 +13,21 @@ Este repositório é a continuação do protótipo acadêmico desenvolvido na Re
 
 O repositório de origem permanece como registro acadêmico (**TRL 5**) e não recebe novas funcionalidades. Todo o desenvolvimento a partir de **03/11/2026** acontece aqui (**TRL 5 → TRL 6**), no âmbito da Bolsa de Inovação Tecnológica do Programa StartupCE 2026/2027 (Edital Sebrae/CE e FUNCAP nº 10/2026), vigência 03/11/2026 a 30/04/2027.
 
-## Status atual (24/12/2026)
+## Status atual (26/12/2026)
 
-- Componentes da bancada comprados em 12/12/2026 (NF-e 33176, 21 itens), retirados em 15/12 e conferidos em 22/12/2026.
-- Montagem da bancada em andamento, por fases, até 30/12/2026: [`hardware/MONTAGEM_POR_FASES.md`](hardware/MONTAGEM_POR_FASES.md).
-- Cada fase tem uma issue no marco M2, e as evidências ficam em [`docs/evidencias/2026-12/`](docs/evidencias/2026-12/).
+Componentes da bancada comprados em 12/12/2026 (NF-e 33176, 21 itens) e retirados em 15/12/2026. A montagem é feita por fases, conforme [`hardware/MONTAGEM_POR_FASES.md`](hardware/MONTAGEM_POR_FASES.md). Cada fase tem uma issue no marco M2, e as evidências ficam em [`docs/evidencias/2026-12/`](docs/evidencias/2026-12/).
+
+| Fase | Issue | Resultado | Data |
+|---|---|---|---|
+| 0 · Conferência dos componentes | #34 | 21 itens da NF conferidos | 22/12/2026 ✅ |
+| 1 · Boot do ESP32-S3 | #35 | ESP-IDF v5.3.1, chip rev v0.2, PSRAM 8 MB, porta CH343 | 24/12/2026 ✅ |
+| 2 · Barramento I2C | #36 | OLED 0x3C, AHT10 0x38, BMP280 0x76 | 24/12/2026 ✅ |
+| 3 · ADS1115 e MQ-8 | #37 | ADS1115 0x48; MQ-8 no 5 V com divisor 10 kΩ / 20 kΩ | 26/12/2026 ✅ |
+| 4 · LED RGB, buzzer, relé e botões | #38 | | 28/12/2026 |
+| 5 · Firmware completo e linha de base | #39 | | 28/12/2026 |
+| 6 · Evidências e tag `v0.2-dez-2026` | #40 | | 29–30/12/2026 |
+
+A linha de base de dezembro é preliminar (MQ-8 com poucas horas de pré-aquecimento). A calibração com gás padrão está prevista para fevereiro/2027, no IFCE.
 
 ## Hardware alvo
 
@@ -41,6 +51,8 @@ cd firmware/00_teste_pinos        # ou firmware/01_h2vsense
 idf.py set-target esp32s3
 idf.py build flash monitor -p COMx
 ```
+
+No Windows, use o terminal **ESP-IDF 5.3 CMD** (menu Iniciar) ou carregue o ambiente no terminal do VS Code com um `idf_env.bat` local (ignorado pelo Git). Para sair do monitor serial: `Ctrl+T` e depois `Ctrl+X`.
 
 ## Roadmap (Plano de Atividades v6 e Anexo II revisado em 20/12/2026)
 

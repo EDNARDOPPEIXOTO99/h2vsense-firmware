@@ -11,3 +11,4 @@ dependencies.lock
 .env
 secrets.*
 __pycache__/
+idf_env.bat
