@@ -13,13 +13,26 @@
 
 bool aht_init(void)
 {
+    // Reset por software. Alguns módulos vendidos como AHT10 são AHT20/AHT21 e não
+    // respondem a todos os comandos, por isso o resultado do reset é ignorado.
     uint8_t rst = 0xBA;
-    if (i2c_bus_write(AHT_ADDR, &rst, 1) != ESP_OK) return false;
-    vTaskDelay(pdMS_TO_TICKS(25));
-    uint8_t cmd[3] = { AHT_INIT_CMD, 0x08, 0x00 };
-    bool ok = i2c_bus_write(AHT_ADDR, cmd, 3) == ESP_OK;
-    vTaskDelay(pdMS_TO_TICKS(15));
-    return ok;
+    (void)i2c_bus_write(AHT_ADDR, &rst, 1);
+    vTaskDelay(pdMS_TO_TICKS(40));
+
+    // Tenta o comando de inicialização do modelo configurado e, se falhar, o do outro modelo.
+    const uint8_t cmds[2] = { AHT_INIT_CMD, (AHT_INIT_CMD == 0xE1) ? 0xBE : 0xE1 };
+    for (int i = 0; i < 2; i++) {
+        uint8_t cmd[3] = { cmds[i], 0x08, 0x00 };
+        if (i2c_bus_write(AHT_ADDR, cmd, 3) == ESP_OK) {
+            vTaskDelay(pdMS_TO_TICKS(15));
+            return true;
+        }
+        vTaskDelay(pdMS_TO_TICKS(15));
+    }
+
+    // AHT20/AHT21 já calibrados de fábrica dispensam a inicialização: basta responder à leitura.
+    uint8_t status = 0;
+    return i2c_bus_read(AHT_ADDR, &status, 1) == ESP_OK;
 }
 
 bool aht_read(float *temp_c, float *hum_pct)

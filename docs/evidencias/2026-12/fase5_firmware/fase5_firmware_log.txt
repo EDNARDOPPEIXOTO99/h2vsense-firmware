@@ -1,0 +1,141 @@
+# Fase 5 (#39) - firmware 01_h2vsense - 28/12/2026
+# ESP-IDF v5.3.1, flash 16 MB. Sensores: AHT10 0x38 (driver AHT10/AHT20), BMP280 0x76, ADS1115 0x48 + MQ-8, OLED 0x3C
+# Botões com BTN_ACTIVE_LEVEL=1. O NACK logo após app_main() é o reset por software do AHT, ignorado de propósito.
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x29 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x178c
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xcb8
+load:0x403cb700,len:0x2db0
+entry 0x403c8914
+I (27) boot: ESP-IDF v5.3.1-dirty 2nd stage bootloader
+I (27) boot: compile time Dec 28 2026 22:43:25
+I (27) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (34) boot.esp32s3: Boot SPI Speed : 80MHz
+I (39) boot.esp32s3: SPI Mode       : DIO
+I (44) boot.esp32s3: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (58) boot: ## Label            Usage          Type ST Offset   Length
+I (65) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (72) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (80) boot:  2 factory          factory app      00 00 00010000 00100000
+I (87) boot: End of partition table
+I (91) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0c8b8h ( 51384) map
+I (109) esp_image: segment 1: paddr=0001c8e0 vaddr=3fc93300 size=02b3ch ( 11068) load
+I (112) esp_image: segment 2: paddr=0001f424 vaddr=40374000 size=00bf4h (  3060) load
+I (118) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=24264h (148068) map
+I (152) esp_image: segment 4: paddr=0004428c vaddr=40374bf4 size=0e630h ( 58928) load
+I (171) boot: Loaded app from partition at offset 0x10000
+I (171) boot: Disabling RNG early entropy source...
+I (183) cpu_start: Multicore app
+I (193) cpu_start: Pro cpu start user code
+I (193) cpu_start: cpu freq: 160000000 Hz
+I (193) app_init: Application information:
+I (196) app_init: Project name:     h2vsense
+I (201) app_init: App version:      v0.1-nov-2026-9-g1e24408-dirty
+I (207) app_init: Compile time:     Dec 28 2026 22:42:04
+I (213) app_init: ELF file SHA256:  96a55c725...
+I (219) app_init: ESP-IDF:          v5.3.1-dirty
+I (224) efuse_init: Min chip rev:     v0.0
+I (229) efuse_init: Max chip rev:     v0.99 
+I (234) efuse_init: Chip rev:         v0.2
+I (239) heap_init: Initializing. RAM available for dynamic allocation:
+I (246) heap_init: At 3FC96BC8 len 00052B48 (330 KiB): RAM
+I (252) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (258) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (264) heap_init: At 600FE100 len 00001EE8 (7 KiB): RTCRAM
+I (271) spi_flash: detected chip: boya
+I (275) spi_flash: flash io: dio
+I (279) sleep: Configure to isolate all GPIO pins in sleep state
+I (286) sleep: Enable automatic switching of GPIO sleep configuration
+I (293) main_task: Started on CPU0
+I (321) main_task: Calling app_main()
+I (322) h2vsense: === H2VSENSE (ESP32-S3) ===
+I (329) gpio: GPIO[4]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (330) gpio: GPIO[5]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (338) gpio: GPIO[6]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (347) gpio: GPIO[7]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (357) gpio: GPIO[15]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (366) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 
+I (375) gpio: GPIO[18]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 
+I (385) gpio: GPIO[8]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+I (394) gpio: GPIO[9]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 
+E (444) i2c.master: I2C transaction unexpected nack detected
+E (444) i2c.master: s_i2c_synchronous_transaction(872): I2C transaction failed
+E (447) i2c.master: i2c_master_transmit(1074): I2C transaction failed
+I (547) h2vsense: AHT:OK BMP280:OK ADS1115:OK
+I (550) ssd1306: OLED OK em 0x3C
+W (1944) h2vsense: R0 do MQ-8 calibrado no boot: 24.51 kohm. ppm continua sendo ESTIMATIVA ate calibrar com gas de referencia.
+I (1946) main_task: Returned from app_main()
+I (2133) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.005 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (3327) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.008 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (4521) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.007 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (5715) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.005 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (6909) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.007 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (8103) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.005 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (9297) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.005 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (10491) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.008 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (11685) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.008 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (12879) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.006 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (14073) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.006 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (15267) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.006 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (15842) h2vsense: alarme manual LIGADO
+I (16462) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.026 H2~96ppm(est) ML=0.20 alarme=1 ok=0x7
+I (17657) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.029 H2~96ppm(est) ML=0.20 alarme=1 ok=0x7
+I (18852) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.010 H2~99ppm(est) ML=0.20 alarme=1 ok=0x7
+I (20047) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.021 H2~97ppm(est) ML=0.20 alarme=1 ok=0x7
+I (21242) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.035 H2~95ppm(est) ML=0.20 alarme=1 ok=0x7
+I (21519) h2vsense: alarme manual DESLIGADO
+I (22435) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.016 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (23629) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.017 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (24823) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.016 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (26017) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.017 H2~97ppm(est) ML=0.20 alarme=0 ok=0x7
+I (27127) h2vsense: alarme manual LIGADO
+I (27211) h2vsense: T=30.4C UR=65% P=990.1hPa Rs/R0=1.027 H2~96ppm(est) ML=0.20 alarme=1 ok=0x7
+I (28225) h2vsense: silenciar=1
+I (28406) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.022 H2~97ppm(est) ML=0.20 alarme=1 ok=0x7
+I (29599) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.017 H2~98ppm(est) ML=0.20 alarme=1 ok=0x7
+I (30793) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.017 H2~97ppm(est) ML=0.20 alarme=1 ok=0x7
+I (31598) h2vsense: alarme manual DESLIGADO
+I (31988) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.016 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (33181) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.016 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (33186) h2vsense: alarme manual LIGADO
+I (34377) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.039 H2~94ppm(est) ML=0.20 alarme=1 ok=0x7
+I (35572) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.035 H2~95ppm(est) ML=0.20 alarme=1 ok=0x7
+I (36013) h2vsense: silenciar=1
+I (36766) h2vsense: T=30.6C UR=65% P=990.1hPa Rs/R0=1.018 H2~97ppm(est) ML=0.20 alarme=1 ok=0x7
+I (37960) h2vsense: T=30.6C UR=65% P=990.1hPa Rs/R0=1.015 H2~98ppm(est) ML=0.20 alarme=1 ok=0x7
+I (39154) h2vsense: T=30.6C UR=64% P=990.1hPa Rs/R0=1.011 H2~98ppm(est) ML=0.20 alarme=1 ok=0x7
+I (39233) h2vsense: alarme manual DESLIGADO
+I (40348) h2vsense: T=30.6C UR=65% P=990.1hPa Rs/R0=1.014 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (41082) h2vsense: alarme manual LIGADO
+I (41543) h2vsense: T=30.6C UR=64% P=990.1hPa Rs/R0=1.013 H2~98ppm(est) ML=0.20 alarme=1 ok=0x7
+I (42449) h2vsense: alarme manual DESLIGADO
+I (42738) h2vsense: T=30.6C UR=64% P=990.1hPa Rs/R0=1.013 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (43931) h2vsense: T=30.6C UR=64% P=990.1hPa Rs/R0=1.013 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (45125) h2vsense: T=30.6C UR=64% P=990.1hPa Rs/R0=1.010 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (46319) h2vsense: T=30.6C UR=64% P=990.1hPa Rs/R0=1.009 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (47513) h2vsense: T=30.6C UR=64% P=990.1hPa Rs/R0=1.009 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (48707) h2vsense: T=30.5C UR=64% P=990.1hPa Rs/R0=1.010 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (49901) h2vsense: T=30.6C UR=64% P=990.1hPa Rs/R0=1.008 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (51095) h2vsense: T=30.5C UR=64% P=990.1hPa Rs/R0=1.010 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (52289) h2vsense: T=30.5C UR=64% P=990.1hPa Rs/R0=1.010 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (53483) h2vsense: T=30.5C UR=64% P=990.1hPa Rs/R0=1.011 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (54677) h2vsense: T=30.5C UR=64% P=990.1hPa Rs/R0=1.011 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (55871) h2vsense: T=30.5C UR=64% P=990.1hPa Rs/R0=1.010 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7
+I (57065) h2vsense: T=30.5C UR=64% P=990.1hPa Rs/R0=1.011 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (58259) h2vsense: T=30.5C UR=64% P=990.1hPa Rs/R0=1.011 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (59453) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.015 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (60647) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.013 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (61841) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.010 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (63035) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.011 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (64229) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.010 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (65423) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.015 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (66617) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.012 H2~98ppm(est) ML=0.20 alarme=0 ok=0x7
+I (67811) h2vsense: T=30.5C UR=65% P=990.1hPa Rs/R0=1.010 H2~99ppm(est) ML=0.20 alarme=0 ok=0x7

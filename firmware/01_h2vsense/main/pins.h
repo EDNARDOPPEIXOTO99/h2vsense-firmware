@@ -9,3 +9,8 @@
 #define PIN_LED_B     15
 #define PIN_BTN_ALARM 16   // silenciar / reativar o alarme
 #define PIN_BTN_MANUAL 18  // alarme manual liga/desliga
+
+// Nível lógico do botão pressionado. Os módulos de botão da bancada (VCC/OUT/GND) têm
+// resistor de pull-down e vão a 1 ao pressionar (teste de 28/12/2026). Para botão simples
+// ligado ao GND, use 0.
+#define BTN_ACTIVE_LEVEL 1

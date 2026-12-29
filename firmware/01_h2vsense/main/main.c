@@ -59,8 +59,9 @@ static void gpio_init_all(void)
     gpio_config_t in = {
         .pin_bit_mask = (1ULL << PIN_BTN_ALARM) | (1ULL << PIN_BTN_MANUAL),
         .mode = GPIO_MODE_INPUT,
-        .pull_up_en = GPIO_PULLUP_ENABLE,
-        .intr_type = GPIO_INTR_NEGEDGE,
+        .pull_up_en = BTN_ACTIVE_LEVEL ? GPIO_PULLUP_DISABLE : GPIO_PULLUP_ENABLE,
+        .pull_down_en = BTN_ACTIVE_LEVEL ? GPIO_PULLDOWN_ENABLE : GPIO_PULLDOWN_DISABLE,
+        .intr_type = BTN_ACTIVE_LEVEL ? GPIO_INTR_POSEDGE : GPIO_INTR_NEGEDGE,
     };
     ESP_ERROR_CHECK(gpio_config(&in));
 }
@@ -140,7 +141,7 @@ static void task_sensors(void *p)
         }
         t.alarm = alarme_ativo ? 1 : 0;
         t.silenced = silenciado ? 1 : 0;
-        t.btn = (gpio_get_level(PIN_BTN_ALARM) == 0);
+        t.btn = (gpio_get_level(PIN_BTN_ALARM) == BTN_ACTIVE_LEVEL);
 
         xQueueOverwrite(q_telem, &t);
         xQueueOverwrite(q_pub, &t);
