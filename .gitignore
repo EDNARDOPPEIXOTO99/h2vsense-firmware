@@ -12,3 +12,4 @@ dependencies.lock
 secrets.*
 __pycache__/
 idf_env.bat
+log.*.txt

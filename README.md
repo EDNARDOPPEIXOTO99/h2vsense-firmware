@@ -13,7 +13,7 @@ Este repositório é a continuação do protótipo acadêmico desenvolvido na Re
 
 O repositório de origem permanece como registro acadêmico (**TRL 5**) e não recebe novas funcionalidades. Todo o desenvolvimento a partir de **03/11/2026** acontece aqui (**TRL 5 → TRL 6**), no âmbito da Bolsa de Inovação Tecnológica do Programa StartupCE 2026/2027 (Edital Sebrae/CE e FUNCAP nº 10/2026), vigência 03/11/2026 a 30/04/2027.
 
-## Status atual (28/12/2026)
+## Status atual (29/12/2026)
 
 Componentes da bancada comprados em 12/12/2026 (NF-e 33176, 21 itens) e retirados em 15/12/2026. A montagem é feita por fases, conforme [`hardware/MONTAGEM_POR_FASES.md`](hardware/MONTAGEM_POR_FASES.md). Cada fase tem uma issue no marco M2, e as evidências ficam em [`docs/evidencias/2026-12/`](docs/evidencias/2026-12/).
 
@@ -24,10 +24,10 @@ Componentes da bancada comprados em 12/12/2026 (NF-e 33176, 21 itens) e retirado
 | 2 · Barramento I2C | #36 | OLED 0x3C, AHT10 0x38, BMP280 0x76 | 24/12/2026 ✅ |
 | 3 · ADS1115 e MQ-8 | #37 | ADS1115 0x48; MQ-8 no 5 V com divisor 10 kΩ / 20 kΩ | 26/12/2026 ✅ |
 | 4 · LED RGB, buzzer, relé e botões | #38 | Todos acionando; botões com nível ativo alto (`BTN_ACTIVE_LEVEL=1`) | 28/12/2026 ✅ |
-| 5 · Firmware completo e linha de base | #39 | `01_h2vsense` rodando com os 4 sensores (ok=0x7): T ≈ 30,5 °C, UR ≈ 65 %, P ≈ 990 hPa, Rs/R0 ≈ 1,0; OLED, alarme manual e silenciar ok. Falta o log de 30 min | 28–29/12/2026 |
-| 6 · Evidências e tag `v0.2-dez-2026` | #40 | | 29–30/12/2026 |
+| 5 · Firmware completo e linha de base | #39 | `01_h2vsense` com os 4 sensores (ok=0x7): T ≈ 30 °C, UR ≈ 60 %, P ≈ 990 hPa; OLED, alarme manual e silenciar ok; linha de base de 30 min em ar limpo | 28–29/12/2026 ✅ |
+| 6 · Evidências e tag `v0.2-dez-2026` | #40 | Fotos da bancada, registro de evidências e relatório de dezembro | 29/12/2026 ✅ |
 
-A linha de base de dezembro é preliminar (MQ-8 com poucas horas de pré-aquecimento). O valor de H₂ no OLED é uma **estimativa**: o R0 é medido no boot em ar limpo e a curva ainda é provisória, por isso o ar limpo aparece perto de 100 ppm (Rs/R0 ≈ 1,0). Os limites de alarme (500, 1.000 e 2.000 ppm) não são atingidos em ar limpo. A calibração com gás padrão está prevista para fevereiro/2027, no IFCE.
+Bancada concluída em 29/12/2026 (fotos em [`docs/evidencias/2026-12/fase6_bancada/`](docs/evidencias/2026-12/fase6_bancada/)). A linha de base de dezembro é preliminar (MQ-8 com poucas horas de pré-aquecimento). O valor de H₂ no OLED é uma **estimativa**: o R0 é medido no boot em ar limpo e a curva ainda é provisória, por isso o ar limpo aparece perto de 100 ppm (Rs/R0 ≈ 1,0). Os limites de alarme (500, 1.000 e 2.000 ppm) não são atingidos em ar limpo. O R0 deve ser medido com o MQ-8 já aquecido: medido a frio, a estimativa sobe conforme o sensor aquece (item de janeiro/2027). A calibração com gás padrão está prevista para fevereiro/2027, no IFCE.
 
 ## Hardware alvo
 
